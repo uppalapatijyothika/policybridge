@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PolicyBridge — policy to claims rule</title>
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem('policybridge-theme');
+    var theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+  } catch (e) {}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-row">
+    <div class="brand">
+      <span class="brand-mark">PB</span>
+      <span class="brand-name">PolicyBridge</span>
+    </div>
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode">
+      <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2.5 12h2.5M19 12h2.5M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z"/></svg>
+    </button>
+  </div>
+  <p class="tagline">Written payment policy, turned into a claims rule you can test.</p>
+</header>
+
+<main class="workspace">
+
+  <section class="panel policy-panel">
+    <div class="panel-head">
+      <h2>Written policy</h2>
+      <span class="panel-hint">paste a payer policy statement</span>
+    </div>
+
+    <div class="presets" id="presetRow">
+      <button class="preset-chip" data-preset="modifier25">Modifier 25</button>
+      <button class="preset-chip" data-preset="drg">DRG documentation</button>
+      <button class="preset-chip" data-preset="pos">Place of service</button>
+    </div>
+
+    <textarea id="policyInput" class="policy-sheet" placeholder="e.g. Modifier 25 is not separately payable with an E/M service unless the documentation supports a significant, separately identifiable service performed on the same day..."></textarea>
+
+    <button id="generateButton" class="primary-button">
+      Generate rule <span class="arrow">→</span>
+    </button>
+  </section>
+
+  <section class="panel rule-panel">
+    <div class="panel-head">
+      <h2>Generated rule</h2>
+      <span class="panel-hint" id="ruleStatus">waiting on a policy</span>
+    </div>
+    <pre id="ruleOutput" class="rule-sheet"><span class="placeholder-text">The rule will appear here once you generate one.</span></pre>
+  </section>
+
+</main>
+
+<section class="claim-section">
+  <div class="panel-head">
+    <h2>Test a claim against this rule</h2>
+    <span class="panel-hint" id="fieldHint">general fields — pick a policy above to tailor these</span>
+  </div>
+
+  <form id="claimForm">
+    <div id="claimFieldsContainer" class="claim-fields-grid"></div>
+    <button type="submit" class="secondary-button" id="runClaimButton">
+      Run claim <span class="arrow">→</span>
+    </button>
+  </form>
+</section>
+
+<section class="ledger-section">
+  <div class="panel-head">
+    <h2>Claims ledger</h2>
+    <span class="panel-hint" id="ledgerHint">tested claims will collect here</span>
+  </div>
+  <div id="ledger" class="ledger"></div>
+</section>
+
+<footer class="footer-note">
+  Policy text and generated rules live in your browser session only — nothing is stored.
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
